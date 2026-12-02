@@ -5,6 +5,7 @@
 body { 
   margin: 0;
   padding: 0;
+  background-image: url("hyroglifbackground.jpg");
 }
 
 h2, p {
@@ -45,6 +46,152 @@ ul li a:hover {
   color: rgb(156, 23, 23);
 }
 
+
+.resource-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto 50px auto;
+  padding: 0 20px;
+}
+
+/* Outer container sets size and 3D perspective */
+.flip-card {
+  flex: 1 1 250px;
+  max-width: 300px;
+  height: 240px; /* Fixed height is required so front and back match */
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+/* Inner container handles the 3D rotation */
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+/* Flips the card when clicked */
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Shared styling for front and back (matches your .Author-Card) */
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+  border: 2px solid #ecbd47;
+  border-top: 6px solid rgb(156, 23, 23);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.flip-card-front h3 {
+  margin: 0;
+  color: rgb(156, 23, 23);
+}
+
+/* Back starts rotated 180deg so it reads right-side-up when flipped */
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+.flip-card-back p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Ready for when you uncomment the <img> tags on the front */
+.flip-card-front img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.text-box img {
+  width: 100%;
+  max-width: 400px; /* Change this number (e.g., 300px or 500px) to adjust the map size */
+  height: auto;
+  display: block;
+  margin: 0 auto; /* Centers the smaller image inside the box */
+  border-radius: 4px;
+}
+
+/* Vertical Hieroglyphic Side Borders */
+.hieroglyph-side {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  font-size: 28px;
+  color: rgba(156, 23, 23, 0.25); /* Subtle dark red matching your theme */
+  user-select: none;
+  pointer-events: none; /* Lets users click through them */
+  z-index: -1; /* Keeps them behind your text boxes */
+}
+
+.hieroglyph-left {
+  left: 10px;
+}
+
+.hieroglyph-right {
+  right: 10px;
+}
+
+/* Hide side borders on small phone screens so they don't overlap text boxes */
+@media (max-width: 960px) {
+  .hieroglyph-side {
+    display: none;
+  }
+}
+.page-title {
+  text-align: center;
+  margin: 24px auto;
+  padding-bottom: 10px;
+  max-width: 800px;
+  font-size: 2.4rem;
+  letter-spacing: 1px;
+  color: rgb(156, 23, 23);
+  border-bottom: 3px solid #ecbd47;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85); /* Helps readability over a background image */
+}
+.page-title {
+  text-align: center;
+  margin: 24px auto;
+  padding: 14px 28px;
+  max-width: 760px;
+  font-size: 2.3rem;
+  letter-spacing: 1px;
+  color: rgb(156, 23, 23);
+  background-color: #ffffff;
+  border: 2px solid #ecbd47;
+  border-top: 6px solid rgb(156, 23, 23);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+
 </style>
 </head>
 <body>
@@ -52,7 +199,6 @@ ul li a:hover {
 <ul>
   <li><a href="index.html">Home</a></li>
   <li><a href="Artifacts.html">Artifacts</a></li>
-  <li><a href="Geography.html">Geography</a></li>
   <li><a href="#news">News</a></li>
   <li><a href="contact.html">Contact</a></li>
   <li><a href="about.html">About</a></li>
@@ -62,17 +208,132 @@ ul li a:hover {
 </ul>
 </body>
 
-  <h1 style="text-align: center;">
-    WHAM Project Roman Egypt 
-  </h1>
-  
-  <h2>
-  By Jamison(boys name) Studley, Jeremie Hodgdon, and Eoin Darlington
-  </h2>
+<h1 class="page-title">WHAM Project Roman Egypt</h1>
+
+  <div class="text-box"> 
+  <h2>Roman Egypt</h2>
+  <p>Egypt was a flourishing civilization predating the Roman Empire, dating back as far as 3100 BCE. It was its own superpower with extensive trade and riches of its own, only becoming part of the Roman Empire in 30 BCE. The region formally came under Roman rule after the death of Cleopatra VII, though the Romans were already involved in Egyptian politics before her death. </p></p>
+</div>
+
+  <div class="text-box"> 
+  <h2>Egypt Geography</h2>
+<p>Egypt is located along the northeast corner of Africa; it is bordered by the Mediterranean Sea on the northern side and the Red Sea on the east, along with the Nile throughout the land. The majority of the region has a hot, dry desert climate that has minimal rainfall, although coastal cities like Alexandria experience more clouds and rain due to the Mediterranean. Although the desert surrounds Egypt, the Nile River provides lots of natural resources and supports a large amount of agriculture due to the annual flooding seasons that allow for new fertile silt to be deposited and farmed. </p>
+</div>
+
+<div class="text-box">
+  <img src="egyptmap.jpg" alt="Map of Ancient Egypt showing the Nile River, Mediterranean Sea, and Red Sea">
+</div>
+
+
+</div>
+
+  <div class="text-box"> 
+  <h2>Natural Resources</h2>
+<p>Egypt is rich in natural resources, including gold, silver, and other minerals. The Nile River also provided a reliable water source for agriculture and transportation. Additionally, the annual flooding of the Nile deposited fertile silt, making the land highly productive for farming. </p>
+</div>
+
+<div class="resource-row">
+  <div class="flip-card" onclick="this.classList.toggle('flipped')">
+    <div class="flip-card-inner">
+      <!-- Front Side -->
+      <div class="flip-card-front">
+        <img src="papyrus.jpg" alt="Papyrus reeds">
+        <h3>Papyrus</h3>
+      </div>
+      <!-- Back Side -->
+      <div class="flip-card-back">
+        <p>Harvested from reeds growing along the Nile River, papyrus was used to make paper for writing, as well as boats, ropes, sandals, and mats.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="flip-card" onclick="this.classList.toggle('flipped')">
+    <div class="flip-card-inner">
+      <div class="flip-card-front">
+        <img src="gold.jpg" alt="Egyptian gold"> 
+        <h3>Gold &amp; Minerals</h3>
+      </div>
+      <div class="flip-card-back">
+        <p>Mined heavily in the Eastern Desert and Nubia, gold was used for royal jewelry, masks, and trade, alongside copper and turquoise from the Sinai Peninsula.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="flip-card" onclick="this.classList.toggle('flipped')">
+    <div class="flip-card-inner">
+      <div class="flip-card-front">
+        <img src="sandstone.jpg" alt="Limestone and granite">
+        <h3>Building Stone</h3>
+      </div>
+      <div class="flip-card-back">
+        <p>Quarried from cliffs along the Nile, abundant limestone, sandstone, and granite provided the durable materials needed for pyramids, temples, and statues.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Optional Second Row -->
+<div class="resource-row">
+  <div class="flip-card" onclick="this.classList.toggle('flipped')">
+    <div class="flip-card-inner">
+      <div class="flip-card-front">
+        <img src="crops.jpg" alt="Wheat and barley"> 
+        <h3>Fertile Silt &amp; Crops</h3>
+      </div>
+      <div class="flip-card-back">
+        <p>Annual Nile flooding deposited rich black silt across the valley, allowing farmers to grow massive surpluses of wheat, barley, and flax for linen.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="flip-card" onclick="this.classList.toggle('flipped')">
+    <div class="flip-card-inner">
+      <div class="flip-card-front">
+        <img src="salt.jpg" alt="Natron salt">
+        <h3>Natron Salt</h3>
+      </div>
+      <div class="flip-card-back">
+        <p>Harvested from dry lake beds in the desert, this natural salt compound was essential for mummification, preserving food, and making glass and soap.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
 
 
   <div class="text-box"> 
-  <h2>Meow meow meow</h2>
-  <p> Roman Egypt has a large history of changes and society amongst its centuries of history. From Alexander the Great's founding of Alexandria, to (write something else). WHAM Project aims to explore these transformations through interactive maps, historical ideas, the life of a roman egyptian, and historical narratives. Look for more!</p>
+  <h2>Roman Egyptian Politics</h2>
+<p>The Romans established a provincial administration in Egypt, with a governor appointed by the emperor. The province was strategically important due to its wealth and location, serving as a key source of grain for Rome. Roman policies aimed to integrate Egypt into the empire while maintaining its distinct cultural identity. </p>
 </div>
+
+
+<div class="hieroglyph-side hieroglyph-left" aria-hidden="true">
+  <span>𓂀</span>
+  <span>𓆣</span>
+  <span>𓅃</span>
+  <span>𓋹</span>
+  <span>𓆙</span>
+  <span>𓇳</span>
+  <span>𓃠</span>
+  <span>𓆼</span>
+  <span>𓁹</span>
+  <span>𓊽</span>
+</div>
+
+<!-- Right Hieroglyphic Border -->
+<div class="hieroglyph-side hieroglyph-right" aria-hidden="true">
+  <span>𓊽</span>
+  <span>𓁹</span>
+  <span>𓆼</span>
+  <span>𓃠</span>
+  <span>𓇳</span>
+  <span>𓆙</span>
+  <span>𓋹</span>
+  <span>𓅃</span>
+  <span>𓆣</span>
+  <span>𓂀</span>
+</div>
+
+
   </html>
