@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- Home page: the first page of the w bla bal abkl ebsite; you can get to all other pages from here eouin test  -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us!</title>
+  <style>
+body { 
+  margin: 0;
+  padding: 0;
+}
+
+
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  background-color: #ecbd47;
+  display: flex;
+}
+
+ul li a {
+  display: block;
+  color: rgb(156, 23, 23);
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+ul li a:hover {
+  background-color: #111111;
+}
+.text-box {
+  max-width: 800px;                  
+  margin: 20px auto;                 
+  padding: 20px;                     
+  background-color: #ffffff;         
+  border: 2px solid #ecbd47;          
+  border-left: 6px solid rgb(156, 23, 23); 
+  border-radius: 6px;                
+  line-height: 1.6;                
+}
+
+.text-box h2 {
+  margin-top: 0;
+  color: rgb(156, 23, 23);
+}
+
+.team-row {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto 50px auto;
+      padding: 0 20px;
+    }
+
+/* Individual Person Box (Matches your .text-box style) */
+   .Author-Card {
+  flex: 1;
+  min-width: 0; /* Prevents huge high-res photos from stretching the box */
+  max-width: 300px; /* Caps how wide each card can get */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: #ffffff;
+  border: 2px solid #ecbd47;
+  border-top: 6px solid rgb(156, 23, 23);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.Author-Card h2 {
+      margin: 0 0 6px 0;
+      color: rgb(156, 23, 23);
+    }
+
+    .Author-Card p {
+      margin: 0 0 16px 0;
+      font-weight: bold;
+      color: #444;
+    }
+
+    .Author-Card img {
+  width: 220px;        /* Exact display width on screen */
+  height: 220px;       /* Exact display height on screen */
+  max-width: 100%;     /* Ensures it never overflows the card */
+  object-fit: cover;   /* Crops cleanly into a square without squishing faces */
+  object-position: top;/* Keeps the top of everyone's head in frame */
+  border-radius: 6px;
+  border: 2px solid rgb(156, 23, 23);
+}   
+</style>
+</head>
+<body>
+
+<ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="#news">News</a></li>
+  <li><a href="contact.html">Contact</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="help.html">Help</a></li>
+  <li><a href="Alexandria.html">Alexandria</a></li>
+  <li><a href="Alexandria2.html">Alexandriatimeline</a></li>
+</ul>
+
+  <h1 style="text-align: center;">
+    CSAS2000 <br>
+    Professor Jody Gordon
+  </h1>
+
+<div class="team-row">
+  <!-- Author Cards, starting Jeremie, then Jamison, then Eoin (me)-->
+  <div class ="Author-Card">
+    <h2> Jeremie Hodgdon </h2>
+    <p> Major:  Bachelor of Science in Computer Engineering </p>
+    <img src = Jeremie.jpg alt = "a photo of Jeremie's Face!">
+  </div>
+
+  <div class ="Author-Card">
+    <h2> Jamison Studley  </h2>
+    <p> Major: Bachelor of Science in Computer Science </p>
+    <img src = DSC_7775-3.jpg alt ="a photo of Jamison's Face!">
+  </div>
+
+  <div class ="Author-Card">
+    <h2> Eoin Darlington </h2>
+    <p> Major: Bachelor of Science in Electrical Engineering
+      <br> Minors: Applied Mathematics and Data Science </p>
+    <img src = "IMG_5130.jpg" alt = "a photo of Eoin's Face!">
+  </div>
+
+</div>
+  
+  
+  
+</body>
+  </html> 
