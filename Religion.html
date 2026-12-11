@@ -225,6 +225,61 @@ h2.section-title {
     margin-bottom: 10px;
 }
 
+.figure-showcase {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  background-color: #fff;
+  border: 2px solid #ecbd47;
+  border-top: 6px solid rgb(156, 23, 23);
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.thinglink-frame {
+  flex: 0 0 416px;
+  max-width: 100%;
+  border: 3px solid rgb(156, 23, 23);
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #fcfaf5;
+}
+
+.thinglink-frame iframe {
+  display: block;
+  width: 100%;
+}
+
+.figure-bio {
+  flex: 1;
+}
+
+.figure-bio h3 {
+  margin-top: 0;
+  color: rgb(156, 23, 23);
+  font-size: 1.35rem;
+}
+
+.figure-bio ul {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+.figure-bio li {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 850px) {
+  .figure-showcase {
+  flex-direction: column;
+  }
+  .thinglink-frame {
+    flex: none;
+    width: 100%;
+    max-width: 416px;
+  }
+}
     
   </style>
 </head>
@@ -324,6 +379,21 @@ h2.section-title {
         </ul>
       </div>
     </div>
+
+    <!-- 4. KEY HISTORICAL FIGURE: SAINT ANTHONY THE GREAT -->
+    <h2 class="section-title">4. Key Figure: Saint Anthony the Great (c. 251 – 356 CE)</h2>
+    <div class="figure-showcase">
+      <div class="thinglink-frame">
+        <iframe width="416" height="558" data-original-width="416" data-original-height="558" src="https://www.thinglink.com/view/scene/2187744103679132134" title="Anthony" type="text/html" style="border: none;" webkitallowfullscreen mozallowfullscreen allowfullscreen scrolling="no" allow="gyroscope; accelerometer; magnetometer"></iframe>
+      </div>
+
+      <div class="figure-bio">
+        <h3>The Father of Christian Monasticism</h3>
+        <p>
+          Explore the interactive icon on the left to hear about and inspect key symbols from the life of Saint Anthony the Great, the Egyptian ascetic who pioneered Christian monasticism in the 3rd and 4th centuries CE.
+        </p>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -354,7 +424,9 @@ h2.section-title {
 
       document.getElementById('deity-title').textContent = deities[index].title;
       document.getElementById('deity-desc').textContent = deities[index].desc;
+      
     }
+    
   </script>
 
 </body>
