@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Religion in Roman Egypt - CSAS2000</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+   body { 
+  margin: 0;
+  padding: 0;
+  background-image: url("Temple.Isis.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+header.hero {
+    text-align: center;
+    margin-bottom: 35px;
+    background-color: rgba(252, 250, 245, 0.88);
+    border: 2px solid #ecbd47;
+    border-top: 6px solid rgb(156, 23, 23);
+    border-radius: 8px;
+    padding: 24px 28px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+h1 {
+    color: rgb(156, 23, 23);
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 2.1rem;
+}
+
+.intro-text {
+    max-width: 780px;
+    margin: 0 auto;
+    font-size: 1.08rem;
+    color: #222;
+}
+
+h2.section-title {
+    color: rgb(156, 23, 23);
+    background-color: rgba(252, 250, 245, 0.9);
+    border-left: 6px solid rgb(156, 23, 23);
+    border-bottom: 3px solid #ecbd47;
+    border-radius: 6px;
+    padding: 12px 18px;
+    margin-top: 45px;
+    margin-bottom: 18px;
+    font-size: 1.55rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+.section-intro {
+    background-color: rgba(252, 250, 245, 0.9);
+    border: 1px solid #ecbd47;
+    border-radius: 6px;
+    padding: 12px 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+}
+
+h2, p {
+  margin: 10px;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  background-color: #ecbd47;
+  display: flex;
+}
+
+ul li a {
+  display: block;
+  color: rgb(156, 23, 23);
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+ul li a:hover {
+  background-color: #111111;
+}
+.text-box {
+  max-width: 800px;                  
+  margin: 20px auto;                 
+  padding: 20px;                     
+  background-color: #ffffff;         
+  border: 2px solid #ecbd47;          
+  border-left: 6px solid rgb(156, 23, 23); 
+  border-radius: 6px;                
+  line-height: 1.6;                
+}
+
+.text-box h2 {
+  margin-top: 0;
+  color: rgb(0, 0, 0);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 20px 60px 20px;
+}
+
+header.hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+h1 {
+    color: rgb(0, 0, 0);
+    margin-bottom: 12px;
+    font-size: 2.1rem;
+}
+
+.intro-text {
+    max-width: 780px;
+    margin: 0 auto;
+    font-size: 1.08rem;
+    color: #333;
+}
+
+h2.section-title {
+    color: rgb(0, 0, 0);
+    border-bottom: 2px solid #ecbd47;
+    padding-bottom: 6px;
+    margin-top: 45px;
+    margin-bottom: 20px;
+    font-size: 1.55rem;
+}
+
+.deity-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.deity-card {
+    background-color: #fff;
+    border: 2px solid #ecbd47;
+    border-top: 5px solid rgb(156, 23, 23);
+    border-radius: 6px;
+    padding: 16px;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.deity-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.deity-card.selected {
+    background-color: #fdf3d7;
+    border-color: rgb(156, 23, 23);
+}
+
+.deity-card h3 {
+    margin: 0 0 4px 0;
+    color: rgb(0, 0, 0);
+    font-size: 1.15rem;
+}
+
+.deity-region {
+    font-family: Arial, sans-serif;
+    font-size: 0.82rem;
+    font-weight: bold;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.deity-detail-panel {
+    background-color: #fff;
+    border: 2px solid #ecbd47;
+    border-left: 6px solid rgb(156, 23, 23);
+    border-radius: 6px;
+    padding: 18px 20px;
+}
+
+.deity-detail-panel h4 {
+    margin: 0 0 6px 0;
+    color: rgb(156, 23, 23);
+    font-size: 1.15rem;
+}
+
+.deity-detail-panel p {
+    margin: 0;
+}
+
+.two-col-grid {
+    display: flex;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.info-card {
+    flex: 1;
+    background-color: #fff;
+    border: 2px solid #ecbd47;
+    border-top: 6px solid rgb(156, 23, 23);
+    border-radius: 8px;
+    padding: 22px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.info-card h3 {
+    margin-top: 0;
+    color: rgb(0, 0, 0);
+    font-size: 1.3rem;
+}
+
+.info-card ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+.info-card li {
+    margin-bottom: 10px;
+}
+
+    
+  </style>
+</head>
+<body>
+
+ 
+  <ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="contact.html">Coin Game</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="help.html">Help</a></li>
+  <li><a href="Alexandria.html">Alexandria</a></li>
+  <li><a href="Alexandria2.html">Alexandria timeline</a></li>
+  <li><a href="Karanis.html">Karanis Artifacts</a></li>
+  <li><a href="Religion.html">Religion</a></li>
+</ul>
+
+  <div class="container">
+    <header class="hero">
+      <h1>Religions in Roman Egypt (30 BCE – 641 CE)</h1>
+      <p class="intro-text">
+        Under Roman rule, Egypt was one of the most religiously diverse provinces in the Mediterranean world. 
+        Ancient pharaonic temples stood alongside Greek mystery cults, Roman imperial shrines, vibrant Jewish 
+        diaspora communities, and the birthplace of Christian monasticism.
+      </p>
+    </header>
+
+    <!-- 1. TRADITIONAL EGYPTIAN & LOCAL RELIGION -->
+    <h2 class="section-title">1. Traditional Egyptian &amp; Local Cults</h2>
+    <p>
+      For most Egyptians outside Alexandria, everyday worship remained deeply rooted in local towns, seasonal Nile festivals, and sacred animal manifestations. Click a deity below to explore regional worship across Roman Egypt:
+    </p>
+
+    <div class="deity-grid">
+      <div class="deity-card selected" onclick="selectDeity(0, this)">
+        <h3>Isis</h3>
+        <div class="deity-region">Philae &amp; Mediterranean</div>
+      </div>
+      <div class="deity-card" onclick="selectDeity(1, this)">
+        <h3>Sobek</h3>
+        <div class="deity-region">The Fayum Oasis</div>
+      </div>
+      <div class="deity-card" onclick="selectDeity(2, this)">
+        <h3>Serapis</h3>
+        <div class="deity-region">Alexandria</div>
+      </div>
+      <div class="deity-card" onclick="selectDeity(3, this)">
+        <h3>Oxyrhynchos</h3>
+        <div class="deity-region">Middle Egypt</div>
+      </div>
+    </div>
+
+    <div class="deity-detail-panel">
+      <h4 id="deity-title">Isis (Island of Philae &amp; Beyond)</h4>
+      <p id="deity-desc">
+        Worshipped as a universal mother goddess (often depicted nursing Horus), Isis became one of the most popular deities across the entire Roman Empire. Her island sanctuary at Philae remained the last active traditional Egyptian temple until the 530s CE.
+      </p>
+    </div>
+
+    <!-- 2. GRECO-ROMAN SYNCRETISM & FUNERARY ART -->
+    <h2 class="section-title">2. Greco-Roman Syncretism &amp; Everyday Religion</h2>
+    <div class="two-col-grid">
+      <div class="info-card">
+        <h3>Imperial Cult &amp; Civic Shrines</h3>
+        <ul>
+          <li><strong>The Caesareum:</strong> Augustus transformed Cleopatra's grand waterfront temple in Alexandria into a monument to Rome and the deified Julius Caesar.</li>
+          <li><strong>Temple Economy:</strong> Early emperors funded temple expansions, but shrinking Roman subsidies and heavy taxation caused most traditional temples to decline financially by the 3rd century CE.</li>
+          <li><strong>Household Religion:</strong> Ordinary families relied on terracotta figurines (such as the cobra goddess Isis-Thermouthis), dream interpreters, and oracle tickets written on papyrus.</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>Hybrid Funerary Traditions</h3>
+        <ul>
+          <li><strong>Fayum Mummy Portraits:</strong> Painted on wooden panels in encaustic wax, these lifelike Roman-style portraits were wrapped directly over traditional Egyptian mummies.</li>
+          <li><strong>Catacombs of Kom el-Shoqafa:</strong> Located in Alexandria, these subterranean tombs blend pharaonic gods like Anubis with Roman armor, Greek iconography, and Roman banquet halls.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3. JUDAISM & EARLY CHRISTIANITY -->
+    <h2 class="section-title">3. Judaism &amp; The Rise of Coptic Christianity</h2>
+    <div class="two-col-grid">
+      <div class="info-card">
+        <h3>Judaism in Roman Egypt</h3>
+        <ul>
+          <li><strong>Alexandria's Delta Quarter:</strong> Home to one of the largest Jewish communities in the ancient world, producing major philosophers like <strong>Philo of Alexandria</strong>.</li>
+          <li><strong>Tension &amp; The Kitos War:</strong> Civic clashes between Greek citizens and Jewish residents erupted in 38 CE and culminated in the devastating <strong>Kitos War (115–117 CE)</strong>, which nearly destroyed Alexandria's Jewish community before a gradual late-antique revival.</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>Christianity &amp; Desert Monasticism</h3>
+        <ul>
+          <li><strong>The Catechetical School:</strong> Traced by tradition to Saint Mark, Alexandria became a powerhouse of early Christian theology under thinkers like Origen, Clement, and Athanasius.</li>
+          <li><strong>Birth of Monasticism:</strong> Egyptian ascetics like <strong>Saint Anthony the Great</strong> and <strong>Pachomius</strong> pioneered Christian monasticism in the desert; by the 5th century, monasteries replaced pagan temples as village economic anchors.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const deities = [
+      {
+        title: "Isis (Island of Philae & Beyond)",
+        desc: "Worshipped as a universal mother goddess (often depicted nursing Horus), Isis became one of the most popular deities across the entire Roman Empire. Her island sanctuary at Philae remained the last active traditional Egyptian temple until the 530s CE."
+      },
+      {
+        title: "Sobek (The Fayum Oasis)",
+        desc: "The crocodile god of fertility and water was the central deity of the Fayum agricultural region. Priests kept sacred live crocodiles fed with honey cakes and wine, and thousands of mummified crocodiles have been excavated at sites like Tebtunis."
+      },
+      {
+        title: "Serapis (Alexandria)",
+        desc: "Originally promoted by the Ptolemies to unite Greek and Egyptian subjects—combining traits of Osiris, Apis, Zeus, and Hades—Serapis remained Alexandria's patron deity under Roman rule until his temple was destroyed in 391 CE."
+      },
+      {
+        title: "Sacred Fish of Oxyrhynchus (Middle Egypt)",
+        desc: "In the provincial capital of Oxyrhynchus, residents revered the sacred sharp-nosed Nile fish (oxyrhynchos), maintaining dedicated priests and refusing to eat fish caught with hooks out of religious devotion."
+      }
+    ];
+
+    function selectDeity(index, cardElement) {
+      document.querySelectorAll('.deity-card').forEach(card => {
+        card.classList.remove('selected');
+      });
+      cardElement.classList.add('selected');
+
+      document.getElementById('deity-title').textContent = deities[index].title;
+      document.getElementById('deity-desc').textContent = deities[index].desc;
+    }
+  </script>
+
+</body>
+</html>
